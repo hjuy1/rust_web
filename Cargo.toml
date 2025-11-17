@@ -1,0 +1,14 @@
+[workspace]
+package.version = "0.1.0"
+package.edition = "2024"
+package.authors = ["hjuy"]
+members = ["crates/*"]
+
+[package]
+name = "rust_web"
+version = "0.1.0"
+edition = "2024"
+
+[workspace.dependencies]
+tokio = { version = "1.48", features = ["full"] }
+http = { path = "./crates/http" }

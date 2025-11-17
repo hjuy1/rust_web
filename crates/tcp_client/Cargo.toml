@@ -1,0 +1,8 @@
+[package]
+name = "tcp_client"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio.workspace = true
+http.workspace = true
