@@ -5,7 +5,7 @@ use std::{
 };
 use tokio::io::{AsyncWrite, AsyncWriteExt};
 
-const STATUS: LazyLock<HashMap<&str, (&str, &str)>> = LazyLock::new(|| {
+static STATUS: LazyLock<HashMap<&str, (&str, &str)>> = LazyLock::new(|| {
     HashMap::from_iter([
         ("100", ("Continue", "继续。客户端应继续其请求")),
         (
@@ -247,7 +247,7 @@ impl<'a> HttpResponse<'a> {
     pub fn new(
         status_code: &'a str,
         headers: Option<HashMap<&'a str, &'a str>>,
-        msg_body: Option<String>,
+        body: Option<String>,
     ) -> Self {
         let mut responce = HttpResponse::default();
         if status_code != "200" {
@@ -261,7 +261,7 @@ impl<'a> HttpResponse<'a> {
             Some((en, _)) => en,
             None => "Not Found",
         };
-        responce.body = msg_body;
+        responce.body = body;
         responce
     }
 

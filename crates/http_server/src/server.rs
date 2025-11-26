@@ -12,15 +12,15 @@ impl<'a> Server<'a> {
         Self { socket_addr }
     }
 
-    pub async fn run(&self) {
-        let listener = TcpListener::bind(self.socket_addr).await.unwrap();
+    pub async fn run(&self) -> std::io::Result<()> {
+        let listener = TcpListener::bind(self.socket_addr).await?;
         println!("Running on {}", self.socket_addr);
         loop {
-            if let Ok((mut socket, _)) = listener.accept().await {
-                println!("Connection established");
+            if let Ok((mut socket, addr)) = listener.accept().await {
+                println!("Connection established: {addr}");
                 let mut buffer = [0; 1024];
-                socket.read(&mut buffer).await.unwrap();
-                let req = HttpRequest::from(String::from_utf8_lossy(&buffer).as_ref());
+                let n = socket.read(&mut buffer).await?;
+                let req = HttpRequest::from(String::from_utf8_lossy(&buffer[..n]).as_ref());
                 Router::router(req, &mut socket).await;
             }
         }

@@ -67,7 +67,7 @@ impl From<&str> for HttpRequest {
             } else if line.contains(':') {
                 let (k, v) = parse_header_line(line);
                 headers.insert(k, v);
-            } else if line.len() != 0 {
+            } else if !line.is_empty() {
                 msg_body = line.to_string();
             }
         }

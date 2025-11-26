@@ -104,25 +104,35 @@ mod tests {
 
         // 创建测试用的HTML文件
         let index_path: PathBuf = public_dir.as_path().join("index.html");
-        fs::write(&index_path, r#"<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Index</title></head><body>This a Index page</body></html>"#)
+        if !index_path.exists() {
+            fs::write(&index_path, r#"<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Index</title></head><body>This a Index page</body></html>"#)
             .await
             .unwrap();
+        }
 
         let not_found_path: PathBuf = public_dir.as_path().join("404.html");
-        fs::write(&not_found_path, r#"<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>404</title></head><body>Not Found</body></html>"#)
+        if !not_found_path.exists() {
+            fs::write(&not_found_path, r#"<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>404</title></head><body>Not Found</body></html>"#)
             .await
             .unwrap();
+        }
 
         let css_path: PathBuf = public_dir.as_path().join("style.css");
-        fs::write(&css_path, "body { color: red; }").await.unwrap();
+        if !css_path.exists() {
+            fs::write(&css_path, "body { color: red; }").await.unwrap();
+        }
 
         let js_path: PathBuf = public_dir.as_path().join("script.js");
-        fs::write(&js_path, "console.log('test');").await.unwrap();
+        if !js_path.exists() {
+            fs::write(&js_path, "console.log('test');").await.unwrap();
+        }
 
         // 创建测试用的JSON数据
         let orders_path: PathBuf = data_dir.as_path().join("orders.json");
-        let json_content = r#"[{"id": 1, "date": "2024-01-08", "status": "shipped"},{"id": 2, "date": "2021-04-23", "status": "shipped"},{"id": 4, "date": "2025-03-12", "status": "shipped"},{"id": 5, "date": "2020-11-05", "status": "shipped"}]"#;
-        fs::write(&orders_path, json_content).await.unwrap();
+        if !orders_path.exists() {
+            let json_content = r#"[{"id": 1, "date": "2024-01-08", "status": "shipped"},{"id": 2, "date": "2021-04-23", "status": "shipped"},{"id": 4, "date": "2025-03-12", "status": "shipped"},{"id": 5, "date": "2020-11-05", "status": "shipped"}]"#;
+            fs::write(&orders_path, json_content).await.unwrap();
+        }
 
         (public_dir, data_dir)
     }
